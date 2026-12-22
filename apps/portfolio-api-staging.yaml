@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: portfolio-api-staging
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://github.com/omnikus/portfolio-api.git
+      targetRevision: main
+      path: charts/ledger-api
+      helm:
+        valueFiles:
+          - $values/envs/staging/values.yaml
+    - repoURL: https://github.com/omnikus/portfolio-gitops.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ledger-staging
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
