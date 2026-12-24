@@ -1,4 +1,4 @@
 replicaCount: 1
 image:
   repository: ghcr.io/omnikus/portfolio-api
-  tag: sha-7699e0e
+  tag: sha-9840ae6
