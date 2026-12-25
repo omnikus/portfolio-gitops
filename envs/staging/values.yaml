@@ -1,4 +1,5 @@
 replicaCount: 1
 image:
-  repository: ghcr.io/omnikus/portfolio-api
+  repository: ghcr.io/omnikus/example-ledger-api
   tag: sha-9840ae6
+
