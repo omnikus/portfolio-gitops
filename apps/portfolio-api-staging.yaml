@@ -8,7 +8,7 @@ spec:
   sources:
     - repoURL: https://github.com/omnikus/portfolio-api.git
       targetRevision: main
-      path: charts/ledger-api
+      path: charts/
       helm:
         valueFiles:
           - $values/envs/staging/values.yaml
