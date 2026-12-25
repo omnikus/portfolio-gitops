@@ -1,5 +1,5 @@
 apiVersion: argoproj.io/v1alpha1
-kind: application
+kind: Application
 metadata:
   name: root
   namespace: argocd
@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://github.com/omnikus/portfolio-gitops.git
     targetRevision: main
-    paths: apps
+    path: apps
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd
